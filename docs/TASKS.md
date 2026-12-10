@@ -51,8 +51,8 @@ Conventions:
 
 ### T1.3 Continuous integration
 
-- [ ] Done
-- **Status:** the workflow file is written and validated locally. It parses, it has no `secrets.` reference, and the install and test commands pass in a clean copy. The task stays open until the job passes on GitHub and its log shows the versions from `constraints.txt`.
+- [x] Done
+- **Status:** verified on GitHub. The pull request run 48517875453 on PR #4 passed, and so did the push run 48517853055. The log shows `langgraph-1.3.1`, `temporalio-1.38.0` and `temporalio-langgraph-1.0.0`, which match `constraints.txt`, and reports `32 passed`. The workflow reads no secrets. The only log line that mentions secrets is the runner's own `Secret source: Actions`.
 - **Depends on:** T1.2
 - **Files:** `.github/workflows/ci.yml`
 - **Requirements:** NFR-8, AC-17
