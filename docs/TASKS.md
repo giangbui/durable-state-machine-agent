@@ -14,7 +14,7 @@ Conventions:
 
 ### T1.1 Pin dependencies
 
-- [ ] Done
+- [x] Done
 - **Depends on:** none
 - **Files:** `pyproject.toml`
 - **Requirements:** NFR-1, NFR-2
@@ -30,7 +30,7 @@ Conventions:
 
 ### T1.2 Plugin smoke test
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `tests/conftest.py`, `tests/test_smoke.py`, `constraints.txt`
 - **Requirements:** NFR-1, NFR-8, AC-17
@@ -51,7 +51,8 @@ Conventions:
 
 ### T1.3 Continuous integration
 
-- [ ] Done
+- [x] Done
+- **Status:** verified on GitHub. The pull request run 48517875453 on PR #4 passed, and so did the push run 48517853055. The log shows `langgraph-1.3.1`, `temporalio-1.38.0` and `temporalio-langgraph-1.0.0`, which match `constraints.txt`, and reports `32 passed`. The workflow reads no secrets. The only log line that mentions secrets is the runner's own `Secret source: Actions`.
 - **Depends on:** T1.2
 - **Files:** `.github/workflows/ci.yml`
 - **Requirements:** NFR-8, AC-17
@@ -68,7 +69,7 @@ Conventions:
 
 ### T1.4 State types and mocks
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/state.py`, `pkg/mocks.py`, `tests/test_mocks.py`
 - **Requirements:** FR-2, FR-3, FR-4, FR-14, AC-15
@@ -86,7 +87,7 @@ Conventions:
 
 ### T1.5 Mock ledger
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/ledger.py`, `tests/test_ledger.py`
 - **Requirements:** NFR-5, AC-12, AC-13
@@ -99,7 +100,7 @@ Conventions:
   - A second `perform` with the same ID returns the stored result without running `work`: `calls` 2, `executions` 1.
   - **Persisted-result deduplication:** a call that starts after a result is stored returns that result and does not run `work`. This is the crash-and-retry case.
   - **No concurrent-execution deduplication:** two threads that start `perform` on one ID before either stores a result can both run `work`. The test asserts that both get the same stored result and that `executions` counts each run, so `executions` can be 2. The atomic create-if-absent picks one result. It does not stop the work from running twice. The MVP adds no lock, because overlap needs an activity that outlives its timeout.
-  - With deduplication disabled in a test double, `executions` reaches 2. This proves that the counter can fail.
+  - With deduplication disabled in a test double, `executions` reaches 2. This proves that the counter can fail. Verified without a test double: the concurrent-overlap test reaches `executions == 2`, and removing the stored-result check fails 3 ledger tests.
   - Each `crash_at` phase does what it names. The blocking phases are tested in a thread and observed through the marker file.
   - A ledger on a new directory reports zero for every count.
 - **Verify:**
@@ -109,7 +110,7 @@ Conventions:
 
 ### T1.6 Settings
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/settings.py`, `tests/test_settings.py`
 - **Requirements:** NFR-2
@@ -124,7 +125,7 @@ Conventions:
 
 ### T1.7 Developer notes
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.3
 - **Files:** `CLAUDE.md`
 - **Requirements:** NFR-9, NFR-10

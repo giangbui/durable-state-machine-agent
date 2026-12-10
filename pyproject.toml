@@ -9,14 +9,19 @@ description = "A small educational durable agent example using LangGraph and Tem
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-  "langgraph",
-  "temporalio",
+  "langgraph>=1.3,<2",
+  "temporalio>=1.37,<2",
+  "temporalio-langgraph>=1.0,<2",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest",
+  "pytest>=8.2",
+  "pytest-asyncio>=0.26",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
