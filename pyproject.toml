@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "durable-state-machine-agent"
+version = "0.1.0"
+description = "A small educational durable agent example using LangGraph and Temporal"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph",
+  "temporalio",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
