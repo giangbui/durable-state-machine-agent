@@ -120,12 +120,12 @@ PR-5 and PR-6 touch different files, so they could be built in parallel. PR-6 st
 
 ### PR-1: Project foundation
 
-- [ ] Depends on: nothing.
-- [ ] Builds: compatible dependency ranges in `pyproject.toml`, a `constraints.txt` recorded after the smoke test passes, CI on Python 3.12, a plugin smoke test, `state.py`, `mocks.py`, `ledger.py`, `settings.py`, and developer notes in `CLAUDE.md`.
-- [ ] Result you see: `pytest` passes locally and in CI. The two-node smoke test (an activity node and an interrupting workflow node, resumed by an Update) runs through `LangGraphPlugin` in under 10 s.
-- [ ] Unit: `test_smoke.py`, `test_mocks.py`, `test_ledger.py`, and `test_settings.py` pass.
-- [ ] Live: in a new virtual environment, `pip install -e ".[dev]" -c constraints.txt` followed by `pytest` passes. The CI run on the PR passes with the same resolved versions.
-- [ ] Perf: not applicable. No PRD requirement is a performance target.
+- [x] Depends on: nothing.
+- [x] Builds: compatible dependency ranges in `pyproject.toml`, a `constraints.txt` recorded after the smoke test passes, CI on Python 3.12, a plugin smoke test, `state.py`, `mocks.py`, `ledger.py`, `settings.py`, and developer notes in `CLAUDE.md`.
+- [ ] Result you see: `pytest` passes locally and in CI. The two-node smoke test (an activity node and an interrupting workflow node, resumed by an Update) runs through `LangGraphPlugin` in under 10 s. Local part verified: 32 tests pass and the smoke test takes 0.2 s. CI is pending.
+- [x] Unit: `test_smoke.py`, `test_mocks.py`, `test_ledger.py`, and `test_settings.py` pass.
+- [ ] Live: in a new virtual environment, `pip install -e ".[dev]" -c constraints.txt` followed by `pytest` passes. The CI run on the PR passes with the same resolved versions. Local part verified in a clean copy: the installed set equals `constraints.txt`. CI is pending.
+- [x] Perf: not applicable. No PRD requirement is a performance target.
 
 ### PR-2: LangGraph state machine
 

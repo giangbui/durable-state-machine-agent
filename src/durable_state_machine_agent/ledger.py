@@ -10,7 +10,7 @@ Layout under root:
 import json
 import os
 import tempfile
-import time
+import threading
 from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import quote
@@ -92,5 +92,4 @@ class Ledger:
 
     def _block(self) -> None:
         (self.root / MARKER).write_text(self._crash_at)
-        while True:
-            time.sleep(1)
+        threading.Event().wait()  # Blocks until the test kills the process.

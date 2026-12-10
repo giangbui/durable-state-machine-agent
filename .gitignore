@@ -22,7 +22,7 @@ htmlcov/
 .vscode/
 .DS_Store
 
-./commands.txt
+/commands.txt
 
 # Local Temporal server data and mock ledger
 .data/

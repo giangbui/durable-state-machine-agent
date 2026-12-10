@@ -52,6 +52,7 @@ Conventions:
 ### T1.3 Continuous integration
 
 - [ ] Done
+- **Status:** the workflow file is written and validated locally. It parses, it has no `secrets.` reference, and the install and test commands pass in a clean copy. The task stays open until the job passes on GitHub and its log shows the versions from `constraints.txt`.
 - **Depends on:** T1.2
 - **Files:** `.github/workflows/ci.yml`
 - **Requirements:** NFR-8, AC-17
@@ -99,7 +100,7 @@ Conventions:
   - A second `perform` with the same ID returns the stored result without running `work`: `calls` 2, `executions` 1.
   - **Persisted-result deduplication:** a call that starts after a result is stored returns that result and does not run `work`. This is the crash-and-retry case.
   - **No concurrent-execution deduplication:** two threads that start `perform` on one ID before either stores a result can both run `work`. The test asserts that both get the same stored result and that `executions` counts each run, so `executions` can be 2. The atomic create-if-absent picks one result. It does not stop the work from running twice. The MVP adds no lock, because overlap needs an activity that outlives its timeout.
-  - With deduplication disabled in a test double, `executions` reaches 2. This proves that the counter can fail.
+  - With deduplication disabled in a test double, `executions` reaches 2. This proves that the counter can fail. Verified without a test double: the concurrent-overlap test reaches `executions == 2`, and removing the stored-result check fails 3 ledger tests.
   - Each `crash_at` phase does what it names. The blocking phases are tested in a thread and observed through the marker file.
   - A ledger on a new directory reports zero for every count.
 - **Verify:**
@@ -124,7 +125,7 @@ Conventions:
 
 ### T1.7 Developer notes
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.3
 - **Files:** `CLAUDE.md`
 - **Requirements:** NFR-9, NFR-10
