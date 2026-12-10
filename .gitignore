@@ -21,3 +21,8 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+./commands.txt
+
+# Local Temporal server data and mock ledger
+.data/

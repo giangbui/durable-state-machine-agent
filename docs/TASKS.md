@@ -68,7 +68,7 @@ Conventions:
 
 ### T1.4 State types and mocks
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/state.py`, `pkg/mocks.py`, `tests/test_mocks.py`
 - **Requirements:** FR-2, FR-3, FR-4, FR-14, AC-15
@@ -86,7 +86,7 @@ Conventions:
 
 ### T1.5 Mock ledger
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/ledger.py`, `tests/test_ledger.py`
 - **Requirements:** NFR-5, AC-12, AC-13
@@ -109,7 +109,7 @@ Conventions:
 
 ### T1.6 Settings
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `pkg/settings.py`, `tests/test_settings.py`
 - **Requirements:** NFR-2
