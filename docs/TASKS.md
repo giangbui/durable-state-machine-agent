@@ -14,7 +14,7 @@ Conventions:
 
 ### T1.1 Pin dependencies
 
-- [ ] Done
+- [x] Done
 - **Depends on:** none
 - **Files:** `pyproject.toml`
 - **Requirements:** NFR-1, NFR-2
@@ -30,7 +30,7 @@ Conventions:
 
 ### T1.2 Plugin smoke test
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.1
 - **Files:** `tests/conftest.py`, `tests/test_smoke.py`, `constraints.txt`
 - **Requirements:** NFR-1, NFR-8, AC-17
