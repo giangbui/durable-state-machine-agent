@@ -318,7 +318,7 @@ Idempotency comes from operation IDs. Each ID is a function of committed state o
 
 ## Testing strategy
 
-Tests run in four layers. Each layer uses the cheapest environment that can prove its criteria.
+Tests run in five layers. Each layer uses the cheapest environment that can prove its criteria.
 
 | Layer | Environment | Purpose |
 | --- | --- | --- |
@@ -354,10 +354,10 @@ Each test uses its own run ID and its own temporary `DSMA_DATA_DIR`, so ledger c
 | AC-16 | `test_replay.py` | Replay | Histories from each scenario replay with no nondeterminism error. |
 | AC-17 | CI job on a clean checkout | All | `pip install -e ".[dev]"` and `pytest` pass with no API keys. |
 
-## Open points for the PRD
+## PRD changes made for this design
 
-The design needs three PRD changes. Each one is a small wording change, not a scope change.
+The design led to three wording changes in [PRD.md](PRD.md). None of them changes the scope.
 
-1. **NFR-1 dependencies.** The official integration is the separate package `temporalio-langgraph` (version 1.0.0, verified). It also brings `langchain-core` and `pydantic`. NFR-1 should allow `temporalio-langgraph` as the third runtime dependency.
-2. **AC-17 network access.** `WorkflowEnvironment` downloads the Temporal test server and dev server binaries on the first test run. AC-17 should allow that one-time download.
-3. **FR-13 "current step".** Status reports the last finished node, or `awaiting_approval`. The design cannot report a node while it runs without extra activity-side signaling, which adds complexity for little benefit.
+1. **NFR-1 dependencies.** The official integration is the separate package `temporalio-langgraph` (version 1.0.0, verified). It also brings `langchain-core` and `pydantic`. NFR-1 now allows `temporalio-langgraph` as the third runtime dependency.
+2. **AC-17 network access.** `WorkflowEnvironment` downloads the Temporal test server and dev server binaries on the first test run. AC-17 now allows that one-time download.
+3. **FR-13 "current step".** Status reports the last finished node, or `awaiting_approval`. The design cannot report a node while it runs without extra signaling from the activity side, which adds complexity for little benefit. FR-13 now defines the current step this way.

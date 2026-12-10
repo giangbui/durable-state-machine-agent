@@ -80,14 +80,14 @@ The example uses deterministic mocks. It needs no API keys and no network servic
 | FR-10 | Recovery keeps all committed state. Recovery does not run again any step that already completed. |
 | FR-11 | After approval, the agent generates a final answer from the approved result and ends the run with status `completed`. |
 | FR-12 | After rejection, the run ends with status `rejected` and no final answer. When the third attempt fails evaluation, the run ends with status `retry_limit_reached`, no approval request, and no final answer. |
-| FR-13 | The CLI shows the status of a run by run ID: the current step, the attempt count, the latest verdict, and the final outcome when the run has ended. |
+| FR-13 | The CLI shows the status of a run by run ID: the current step, the attempt count, the latest verdict, and the final outcome when the run has ended. The current step is the last finished step, or `awaiting_approval` while the run waits for a decision. |
 | FR-14 | The mock components produce the same output for the same input. A developer can select a mock scenario that sets how many evaluations fail before one passes: zero, one, two, or always. |
 
 ## 8. Non-functional requirements
 
 | ID | Requirement |
 | --- | --- |
-| NFR-1 | The project uses Python 3.12, LangGraph, and Temporal. Runtime dependencies are limited to `langgraph` and `temporalio`, plus the Python standard library. |
+| NFR-1 | The project uses Python 3.12, LangGraph, and Temporal. Runtime dependencies are limited to `langgraph`, `temporalio`, and `temporalio-langgraph` (the official integration), plus their own dependencies and the Python standard library. |
 | NFR-2 | The only infrastructure is a local Temporal development server. The project needs no API keys. |
 | NFR-3 | Temporal workflow code is deterministic. Workflow code reads no clock, random value, file, or network resource directly. |
 | NFR-4 | All side effects, including mock LLM and mock research calls, run in Temporal activities or in isolated adapters that activities call. |
@@ -142,7 +142,7 @@ Each criterion is an automated pytest test unless the criterion says otherwise. 
 | --- | --- | --- |
 | AC-15 | FR-14, NFR-3 | Two runs with the same question and scenario produce identical plans, results, scores, and final answers. |
 | AC-16 | NFR-3 | Temporal replay tests replay recorded histories for each scenario without a nondeterminism error. |
-| AC-17 | NFR-1, NFR-2, NFR-8 | On a clean checkout, `pip install -e ".[dev]"` followed by `pytest` passes with no API keys and no network access other than localhost. |
+| AC-17 | NFR-1, NFR-2, NFR-8 | On a clean checkout, `pip install -e ".[dev]"` followed by `pytest` passes with no API keys. The only network access other than localhost is the one-time download of the Temporal test server and dev server binaries on the first test run. |
 
 ## 10. Definition of done
 
