@@ -189,7 +189,7 @@ Conventions:
 
 ### T3.1 Workflow up to the pause
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T2.2
 - **Files:** `pkg/workflow.py`
 - **Requirements:** FR-1, FR-13, NFR-3, NFR-7
@@ -202,7 +202,7 @@ Conventions:
 
 ### T3.2 Worker
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.6, T3.1
 - **Files:** `pkg/worker.py`
 - **Requirements:** FR-9, NFR-6
@@ -217,7 +217,7 @@ Conventions:
 
 ### T3.3 Workflow test fixtures
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T3.2
 - **Files:** `tests/conftest.py`
 - **Requirements:** NFR-8
@@ -233,7 +233,7 @@ Conventions:
 
 ### T3.4 Retry limit and pause tests
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T3.3
 - **Files:** `tests/test_workflow.py`
 - **Requirements:** FR-5, FR-6, FR-12, FR-13, AC-5
@@ -248,7 +248,7 @@ Conventions:
 
 ### T3.5 Activity retries compared with business iterations
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T3.3
 - **Files:** `tests/test_workflow.py`
 - **Requirements:** NFR-5, NFR-6
@@ -263,7 +263,7 @@ Conventions:
 
 ### T3.6 Replay test
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T3.4
 - **Files:** `tests/test_replay.py`
 - **Requirements:** NFR-3, AC-16
@@ -279,7 +279,7 @@ Conventions:
 
 ### PR-3 live check
 
-- [ ] Done
+- [x] Done
 - **Verify:** With the dev server and `python -m durable_state_machine_agent.worker` running:
   ```bash
   temporal workflow start --type ResearchWorkflow --task-queue durable-research \
