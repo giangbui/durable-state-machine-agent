@@ -138,12 +138,12 @@ PR-5 and PR-6 touch different files, so they could be built in parallel. PR-6 st
 
 ### PR-3: Temporal integration
 
-- [ ] Depends on: PR-2.
-- [ ] Builds: `workflow.py` (`ResearchWorkflow.run` and the `status` query) and `worker.py` (`build_worker`, `run_worker`, and `python -m durable_state_machine_agent.worker`).
-- [ ] Result you see: a run reaches `awaiting_approval` or ends as `retry_limit_reached`, and a status query shows each step.
-- [ ] Unit: `test_workflow.py` (retry limit, pause reached, activity retry versus iteration, retries used up) and `test_replay.py` pass.
-- [ ] Live: with `temporal server start-dev` and the worker running, `temporal workflow start` and `temporal workflow query` show the run at `awaiting_approval`.
-- [ ] Perf: not applicable.
+- [x] Depends on: PR-2.
+- [x] Builds: `workflow.py` (`ResearchWorkflow.run` and the `status` query) and `worker.py` (`build_worker`, `run_worker`, and `python -m durable_state_machine_agent.worker`).
+- [x] Result you see: a run reaches `awaiting_approval` or ends as `retry_limit_reached`, and a status query shows each step.
+- [x] Unit: `test_workflow.py` (retry limit, pause reached, activity retry versus iteration, retries used up) and `test_replay.py` pass.
+- [x] Live: with `temporal server start-dev` and the worker running, `temporal workflow start` and `temporal workflow query` show the run at `awaiting_approval`.
+- [x] Perf: not applicable.
 
 ### PR-4: Human-in-the-loop
 
