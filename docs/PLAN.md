@@ -129,12 +129,12 @@ PR-5 and PR-6 touch different files, so they could be built in parallel. PR-6 st
 
 ### PR-2: LangGraph state machine
 
-- [ ] Depends on: PR-1.
-- [ ] Builds: `graph.py` with six nodes, two routing functions, and `build_graph(ledger, activity_options)`.
-- [ ] Result you see: the graph, compiled by plain LangGraph with `InMemorySaver`, reaches the right end for each of the four scenarios and both decisions.
-- [ ] Unit: `test_graph.py` and `test_static.py` pass.
-- [ ] Live: not applicable. This PR adds no runnable surface.
-- [ ] Perf: not applicable.
+- [x] Depends on: PR-1.
+- [x] Builds: `graph.py` with six nodes, two routing functions, and `build_graph(ledger, activity_options)`.
+- [x] Result you see: the graph, compiled by plain LangGraph with `InMemorySaver`, reaches the right end for each of the four scenarios and both decisions.
+- [x] Unit: `test_graph.py` and `test_static.py` pass.
+- [x] Live: not applicable. This PR adds no runnable surface.
+- [x] Perf: not applicable.
 
 ### PR-3: Temporal integration
 
