@@ -138,7 +138,7 @@ Conventions:
 
 ### T2.1 Routing functions
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.4
 - **Files:** `pkg/graph.py`, `tests/test_graph.py`
 - **Requirements:** FR-5, FR-6, FR-12
@@ -154,7 +154,7 @@ Conventions:
 
 ### T2.2 Nodes and graph builder
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T1.5, T2.1
 - **Files:** `pkg/graph.py`, `tests/test_graph.py`
 - **Requirements:** FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-11, FR-12, NFR-4, NFR-5
@@ -172,7 +172,7 @@ Conventions:
 
 ### T2.3 Static loop check
 
-- [ ] Done
+- [x] Done
 - **Depends on:** T2.2
 - **Files:** `tests/test_static.py`
 - **Requirements:** FR-6, AC-7
